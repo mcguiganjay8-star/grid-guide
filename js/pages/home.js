@@ -45,7 +45,7 @@
 
   GG.pages.credits = () => ({ title: 'Credits', html: `<h1>Credits and sources</h1><div class="prose">
     <h2>Results and standings</h2><p>From the <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1 API</a>, the successor to Ergast.</p>
-    <h2>Track outlines</h2><p>From <a href="https://github.com/julesr0y/f1-circuits-svg">f1-circuits-svg</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The outlines are restyled here.</p>
+    <h2>Track outlines</h2><p>From <a href="https://github.com/julesr0y/f1-circuits-svg">f1-circuits-svg</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The outlines are restyled here. Sector lines, corner numbers, mode zones and speed traps were measured from the circuit maps on <a href="https://www.formula1.com/">formula1.com</a> and drawn again for this site, so positions are approximate.</p>
     <h2>Driver photos</h2><p>Freely licensed files from Wikipedia and Wikimedia Commons.</p><ul data-credits><li>Photo credits appear here once photos have loaded.</li></ul>
     <h2>Written guides</h2><p>Original text for this project. Team facts were last checked in ${S.esc(GG.guidesChecked)}.</p>
     <h2>Car and helmet drawings</h2><p>Original illustrations. One generic car shape is recoloured for each team, so it does not show real bodywork. Helmets combine team and national colours with a pattern made for this site; they are not the designs drivers really wear.</p>

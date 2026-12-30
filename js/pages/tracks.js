@@ -1,6 +1,9 @@
 (function () {
   const S = GG.s, G = GG.g;
   GG.pages.tracks = (args, q) => args[0] ? one(args[0], q) : list(q);
+  const phone = matchMedia('(max-width:760px)');
+  // Sectors and mode zones where we have them, otherwise the plain outline
+  const draw = (id, i) => G.trackMap(id, i, phone.matches) || G.track(id, i, 'draw');
   const at = id => S.wins.filter(w => w.circuit === id);
 
   function list(q) {
@@ -32,10 +35,10 @@
     const drivers = S.tally(w, 'driver').slice(0, 6), teams = S.teamWins(w).slice(0, 6);
     const withGrid = w.filter(x => x.grid > 0), p1 = withGrid.filter(x => x.grid === 1).length, low = withGrid.slice().sort((a, b) => b.grid - a.grid)[0];
     const names = [...new Set(w.map(x => x.race))];
-    const n = Math.min(Math.max(0, q.has('l') ? +q.get('l') - 1 || 0 : c.l.length - 1), c.l.length - 1);
+    const n = Math.min(Math.max(0, q.has('l') ? +q.get('l') - 1 || 0 : G.latest(id)), c.l.length - 1);
     return { title: c.n, html: `<p class="crumb"><a href="#/tracks">Tracks</a></p>
-      <header class="track-head"><div class="track-stage"><div data-map>${G.track(id, n, 'draw')}</div>
-        ${c.l.length > 1 ? `<div class="layouts" role="group" aria-label="Choose a layout">${c.l.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${i === n}">${i === c.l.length - 1 ? 'Latest' : 'Layout ' + (i + 1)}</button>`).join('')}</div>` : ''}<p class="muted" data-years aria-live="polite">Layout used: ${S.esc(S.seasonsText(c.l[n].y))}</p></div>
+      <header class="track-head"><div class="track-stage"><div data-map>${draw(id, n)}</div>
+        ${c.l.length > 1 ? `<div class="layouts" role="group" aria-label="Choose a layout">${c.l.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${i === n}">${i === G.latest(id) ? 'Latest' : 'Layout ' + (i + 1)}</button>`).join('')}</div>` : ''}<p class="muted" data-years aria-live="polite">Layout used: ${S.esc(S.seasonsText(c.l[n].y))}</p><div data-key>${G.trackKey(id, n)}</div></div>
       <div><p class="kicker">${S.onCalendar(id) ? `On the ${GG.season.year} calendar` : 'Past track'}</p><h1>${S.esc(c.n)}</h1><p class="muted">${S.esc(c.city)}, ${S.esc(c.country)}</p><p class="lead">${S.esc(g[1] || '')}</p>
         <dl class="tiles small"><div><dt>Races held</dt><dd>${races}</dd></div><div><dt>First race</dt><dd>${ys.length ? Math.min(...ys) : '–'}</dd></div><div><dt>Latest race</dt><dd>${ys.length ? Math.max(...ys) : '–'}</dd></div>${g[0] ? `<div><dt>Lap length</dt><dd>${g[0]}<small> km</small></dd></div>` : ''}<div><dt>Won from P1</dt><dd>${withGrid.length ? Math.round(p1 / withGrid.length * 100) + '%' : '–'}</dd></div></dl>
         <p class="note">Lap length is for the latest Grand Prix layout.${low && low.grid > 1 ? ` Lowest winning start: P${low.grid}, ${S.esc(S.name(low.driver))}, ${low.year}.` : ''}</p>
@@ -43,13 +46,16 @@
       ${w.length ? `<section class="two"><div><h2>Most wins, drivers</h2>${G.bars(drivers.map(d => ({ html: S.driverLink(d.id), text: S.name(d.id), n: d.n })), 'wins')}</div><div><h2>Most wins, teams</h2>${G.bars(teams.map(d => ({ html: S.teamLink(d.id), text: S.team(d.id), n: d.n })), 'wins')}</div></section>
       <section><h2>Every winner</h2><div class="scroll"><table><thead><tr><th>Year</th><th>Race</th><th>Winner</th><th>Team</th><th class="num">Started</th><th class="num">Time</th></tr></thead><tbody>${w.slice().reverse().map(x => `<tr><td><a href="#/season/${x.year}/${x.round}">${x.year}</a></td><td>${S.esc(x.race)}</td><td>${S.driverLink(x.driver)}</td><td>${S.teamLink(x.team)}</td><td class="num">${x.grid ? 'P' + x.grid : '–'}</td><td class="num">${S.esc(x.time || '–')}</td></tr>`).join('')}</tbody></table></div>${w.length > races ? '<p class="note">Some years list two winners because drivers could share a car in the 1950s.</p>' : ''}</section>` : ''}`,
       after(root) {
+        let shown = n;
+        const redraw = () => { root.querySelector('[data-map]').innerHTML = draw(id, shown); };
         root.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
-          const i = +b.dataset.l;
+          const i = shown = +b.dataset.l;
           root.querySelectorAll('[data-l]').forEach(o => o.setAttribute('aria-pressed', o === b));
-          root.querySelector('[data-map]').innerHTML = G.track(id, i, 'draw');
+          redraw(); root.querySelector('[data-key]').innerHTML = G.trackKey(id, i);
           root.querySelector('[data-years]').textContent = 'Layout used: ' + S.seasonsText(c.l[i].y);
           history.replaceState(null, '', `#/tracks/${id}?l=${i + 1}`);
         }));
+        phone.addEventListener('change', redraw); return () => phone.removeEventListener('change', redraw);
       } };
   }
 })();

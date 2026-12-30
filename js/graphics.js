@@ -60,7 +60,7 @@
   const portrait = (id, big) => `<span class="portrait ${big ? 'big' : ''}"${big ? ` data-photo="${esc(id)}"` : ''}>${helmet(id)}</span>`;
 
   function track(id, i, cls) {
-    const c = GG.circuits[id], n = i == null ? c.l.length - 1 : i, l = c.l[n];
+    const c = GG.circuits[id], n = i == null ? GG.g.latest(id) : i, l = c.l[n];
     return `<svg class="track ${cls || ''}" viewBox="-14 -14 528 528" role="img" aria-label="Track outline of ${esc(c.n)}, layout used ${esc(GG.s.seasonsText(l.y))}">
       <path class="kerb" d="${esc(l.p)}"/><path class="road" pathLength="1" d="${esc(l.p)}"/></svg>`;
   }
