@@ -48,7 +48,7 @@
     <h2>Track outlines</h2><p>From <a href="https://github.com/julesr0y/f1-circuits-svg">f1-circuits-svg</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The outlines are restyled here.</p>
     <h2>Driver photos</h2><p>Freely licensed files from Wikipedia and Wikimedia Commons.</p><ul data-credits><li>Photo credits appear here once photos have loaded.</li></ul>
     <h2>Written guides</h2><p>Original text for this project. Team facts were last checked in ${S.esc(GG.guidesChecked)}.</p>
-    <h2>Car drawings</h2><p>Original illustrations. One generic shape is recoloured for each team, so they do not show real bodywork.</p>
+    <h2>Car and helmet drawings</h2><p>Original illustrations. One generic car shape is recoloured for each team, so it does not show real bodywork. Helmets combine team and national colours with a pattern made for this site; they are not the designs drivers really wear.</p>
     <h2>Trademarks</h2><p>Formula 1, team and driver names belong to their owners and are used only to describe them.</p></div>
     <span data-photo="" hidden></span>`,
     after(root) {

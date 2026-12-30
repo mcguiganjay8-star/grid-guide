@@ -84,7 +84,7 @@
     const info = (await json(WIKI + 'prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=LicenseShortName%7CArtist%7CLicenseUrl&titles=' + encodeURIComponent(found.map(f => f.file).join('|')))).query.pages;
     found.forEach(f => {
       const p = info.find(x => x.title === f.file), i = p && p.imageinfo && p.imageinfo[0], m = i && i.extmetadata;
-      if (!m || !m.LicenseShortName) return;   // no licence information: keep the badge
+      if (!m || !m.LicenseShortName) return;   // no licence information: show the helmet only
       photos[f.id] = { src: f.src, by: text(m.Artist && m.Artist.value) || 'Unknown author', licence: text(m.LicenseShortName.value), page: i.descriptionurl };
     });
     store.set('photos1', photos);

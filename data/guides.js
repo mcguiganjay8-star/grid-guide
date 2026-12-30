@@ -73,6 +73,15 @@ GG.teamGuides = {
   }
 };
 
+// Helmet pattern for each driver: sweep, hoops, chevrons, checks, bolt, rays, halo or wave.
+// Team-mates and drivers from one country should differ. Leave a driver out and one is picked for them.
+GG.helmets = {
+  antonelli: 'sweep', russell: 'bolt', max_verstappen: 'rays', hadjar: 'wave', norris: 'checks', piastri: 'chevrons',
+  hamilton: 'halo', leclerc: 'sweep', lawson: 'chevrons', arvid_lindblad: 'wave', gasly: 'hoops', colapinto: 'halo',
+  ocon: 'chevrons', bearman: 'rays', ryo_hirakawa: 'halo', rafael_camara: 'checks', bortoleto: 'sweep', hulkenberg: 'hoops',
+  sainz: 'bolt', albon: 'hoops', alonso: 'chevrons', stroll: 'checks', bottas: 'wave', perez: 'bolt', tsunoda: 'rays'
+};
+
 GG.driverGuides = {
   antonelli: 'Mercedes signed him to its junior programme as a karting teenager and gave him Lewis Hamilton\'s seat in 2025, when he was 18. In 2026 he became the youngest world champion in history.',
   max_verstappen: 'The son of former F1 driver Jos Verstappen. He became the youngest driver to start a race in 2015, at 17, and the youngest winner a year later, on his Red Bull debut in Spain. He won four straight titles from 2021 to 2024.',

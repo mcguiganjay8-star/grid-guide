@@ -1,4 +1,4 @@
-// Drawn graphics: car, number badge, track outline and charts.
+// Drawn graphics: car, helmet, track outline and charts.
 (function () {
   const { esc, name, team, colour, teamOf } = GG.s;
   const SERIES = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'];
@@ -24,14 +24,40 @@
       ${wheel(138)}${wheel(520)}</svg>`;
   }
 
-  function badge(id, size) {
-    const p = GG.people[id] || {};
-    const c = colour(teamOf(id));
-    return `<span class="badge ${size || ''}" style="--c:${c}" aria-hidden="true">${esc(p.num || (p.code || p.f || '?').slice(0, 3))}</span>`;
+  // One helmet drawing. Shell = team colour, pattern = national colours, plus the race number.
+  // These are original designs, not copies of the helmets drivers really wear.
+  const FLAGS = { Italian: ['#009246', '#ffffff', '#ce2b37'], Dutch: ['#ff7a1a', '#ffffff', '#c8102e'], British: ['#c8102e', '#ffffff', '#1f3f94'], Monegasque: ['#ce1126', '#ffffff', '#8f0c1b'], Australian: ['#00843d', '#ffcd00', '#0a5c33'], French: ['#1f3f94', '#ffffff', '#e1000f'], 'New Zealander': ['#111418', '#ffffff', '#8b929c'], Argentine: ['#6cace4', '#ffffff', '#f6b40e'], Brazilian: ['#009739', '#fedd00', '#1f3f94'], German: ['#15181d', '#ffce00', '#dd0000'], Spanish: ['#c60b1e', '#ffc400', '#8a0715'], Thai: ['#c8102e', '#ffffff', '#2d2a4a'], Japanese: ['#d0103a', '#ffffff', '#7d0a23'], Canadian: ['#d80621', '#ffffff', '#8f0416'], Finnish: ['#1c5fc4', '#ffffff', '#0b2f6b'], Mexican: ['#006847', '#ffffff', '#ce1126'] };
+  const band = (d, a, b, w) => `<path d="${d}" stroke="${b}" stroke-width="${w + 12}"/><path d="${d}" stroke="${a}" stroke-width="${w}"/>`;
+  const PATTERNS = {
+    sweep: (a, b, c) => band('M14 122C50 52 130 26 226 72', a, b, 18) + `<path d="M22 172C70 140 100 150 226 158" stroke="${c}" stroke-width="12"/>`,
+    hoops: (a, b, c) => [[62, a], [88, b], [114, c]].map(([x, k]) => `<path d="M${x + 22} 6C${x - 12} 66 ${x - 12} 140 ${x + 12} 204" stroke="${k}" stroke-width="20"/>`).join(''),
+    chevrons: (a, b, c) => [[26, a], [58, b], [90, c]].map(([x, k]) => `<path d="M${x + 34} 0L${x} 96L${x + 34} 204" stroke="${k}" stroke-width="17"/>`).join(''),
+    checks: (a, b, c) => { let s = `<g stroke="none" transform="rotate(-14 120 100)">`; for (let y = 0; y < 4; y++) for (let x = 0; x < 15; x++) s += `<rect x="${x * 17 - 8}" y="${y * 17 + 12}" width="17" height="17" fill="${(x + y) % 2 ? a : b}"/>`; return s + `</g><path d="M10 116C60 88 90 74 226 52" stroke="${c}" stroke-width="8"/>`; },
+    bolt: (a, b, c) => `<path d="M150 0L58 92L100 92L36 200L150 78L106 78L200 0Z" fill="${a}" stroke="${b}" stroke-width="7"/><path d="M20 180H226" stroke="${c}" stroke-width="16"/>`,
+    rays: (a, b, c) => `<g stroke="none">${[a, b, c, b, a, b, c, b].map((k, i) => { const p = t => `${(130 - 220 * Math.cos(t)).toFixed(0)} ${(104 - 220 * Math.sin(t)).toFixed(0)}`, t = i * .36 - .75; return `<path d="M130 104L${p(t)}L${p(t + .2)}Z" fill="${k}"/>`; }).join('')}</g>`,
+    halo: (a, b, c) => [[104, a], [80, b], [56, c], [30, b]].map(([r, k]) => `<ellipse cx="112" cy="14" rx="${r}" ry="${r * .72}" fill="${k}" stroke="none"/>`).join('') + `<path d="M20 180H226" stroke="${a}" stroke-width="14"/>`,
+    wave: (a, b, c) => band('M10 84C40 40 66 108 98 66S150 26 226 58', a, b, 16) + `<path d="M14 176C50 146 80 196 118 168S180 150 226 170" stroke="${c}" stroke-width="13"/>`
+  };
+  let helmets = 0;
+  function helmet(id) {
+    const p = GG.people[id] || {}, g = GG.teamGuides[teamOf(id)] || {}, base = g.body || '#8b929c', keys = Object.keys(PATTERNS), clip = 'helmet' + helmets++;
+    // A driver with no chosen pattern still always gets the same one.
+    const kind = PATTERNS[GG.helmets[id]] ? GG.helmets[id] : keys[[...id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % keys.length];
+    const [a, b, c] = FLAGS[p.nat] || [g.trim || '#f1f3f5', '#ffffff', '#4a515c'];
+    const shell = 'M28 120C24 58 68 16 126 16C180 16 212 50 217 92L223 134C225 156 214 172 190 177L146 187C110 192 72 192 52 184C35 172 30 146 28 120Z';
+    return `<svg class="helmet" viewBox="14 6 222 196" role="img" aria-label="Illustrated helmet for ${esc(name(id))}${p.num ? ', number ' + esc(p.num) : ''}">
+      <clipPath id="${clip}"><path d="${shell}"/></clipPath>
+      <g clip-path="url(#${clip})"><path d="${shell}" fill="${base}"/><g fill="none">${PATTERNS[kind](a, b, c)}</g>
+      <path d="M40 92C46 48 84 26 130 26C96 34 62 56 52 96Z" fill="#fff" opacity=".28"/><path d="M28 150C70 176 150 176 226 146V204H28Z" fill="#000" opacity=".2"/></g>
+      <path d="M110 76C150 64 190 66 215 80L221 122C190 130 150 130 120 121C106 112 103 92 110 76Z" fill="#101216" stroke="#2c3037" stroke-width="5"/>
+      <path d="M121 82C152 73 184 74 207 84L208 92C180 84 150 84 119 94Z" fill="#8fb4d9" opacity=".6"/><circle cx="112" cy="99" r="6" fill="#4a505a" stroke="#101216" stroke-width="2"/>
+      <path d="M184 146l28-5M185 156l27-5" stroke="#101216" stroke-width="5" stroke-linecap="round"/>
+      <path d="${shell}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+      ${p.num ? `<text x="76" y="155" text-anchor="middle">${esc(p.num)}</text>` : ''}</svg>`;
   }
 
-  // Photo slot: shows the number badge until a freely licensed photo arrives (see api.js).
-  const portrait = (id, big) => `<span class="portrait ${big ? 'big' : ''}" data-photo="${esc(id)}">${badge(id, big ? 'huge' : 'large')}</span>`;
+  // Driver icon. The big one also shows a freely licensed photo when there is one (see api.js).
+  const portrait = (id, big) => `<span class="portrait ${big ? 'big' : ''}"${big ? ` data-photo="${esc(id)}"` : ''}>${helmet(id)}</span>`;
 
   function track(id, i, cls) {
     const c = GG.circuits[id], n = i == null ? c.l.length - 1 : i, l = c.l[n];
@@ -109,5 +135,5 @@
   });
   document.addEventListener('focusout', hide);
 
-  GG.g = { car, badge, portrait, track, bars, lines, SERIES, hide, reset: () => { charts = []; hide(); } };
+  GG.g = { car, helmet, portrait, track, bars, lines, SERIES, hide, reset: () => { charts = []; hide(); } };
 })();
