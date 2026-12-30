@@ -52,5 +52,5 @@
 
   render();
   // Update in the background; redraw only if the visitor is not in the middle of something.
-  GG.api.refresh().then(changed => { if (changed && !/^(INPUT|SELECT|BUTTON)$/.test(document.activeElement.tagName) && !main.querySelector('details[open]') && !/tracks|history|credits/.test(location.hash)) render(true); }).catch(() => {});
+  GG.api.refresh().then(changed => { if (changed && !/^(INPUT|SELECT|BUTTON)$/.test(document.activeElement.tagName) && !main.querySelector('details[open]') && !/tracks|history|credits|news/.test(location.hash)) render(true); }).catch(() => {});
 })();

@@ -1,0 +1,37 @@
+# Every hour: collect FIA and Formula 1 headlines and store them on the "news" branch, which the site reads.
+# They go to their own branch so the site's code and history are left alone.
+name: Update news
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/update-news.ps1, .github/workflows/news.yml]
+permissions:
+  contents: write
+concurrency:
+  group: news
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect headlines
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          git fetch --depth 1 origin news 2>$null
+          if ($LASTEXITCODE -eq 0) { git show FETCH_HEAD:news.json | Set-Content out/news.json -Encoding utf8NoBOM }
+          ./tools/update-news.ps1 -Json out/news.json
+          exit 0
+      - name: Store them on the news branch
+        run: |
+          cd out
+          git init -q -b news
+          git add news.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Update headlines'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q --force "https://github.com/$GITHUB_REPOSITORY.git" news
+        env:
+          TOKEN: ${{ github.token }}

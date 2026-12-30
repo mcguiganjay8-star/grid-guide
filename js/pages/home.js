@@ -33,6 +33,7 @@
       <section class="ways">
         <a href="#/tracks"><b>${ids.length} tracks</b><span>Every layout and every winner since 1950</span></a>
         <a href="#/compare"><b>Compare drivers</b><span>Put any two side by side</span></a>
+        <a href="#/news"><b>News</b><span>Headlines from the FIA and Formula 1</span></a>
         <a href="#/history"><b>History</b><span>Champions, records and eras</span></a>
       </section>`,
       after(root) {
@@ -46,6 +47,7 @@
   GG.pages.credits = () => ({ title: 'Credits', html: `<h1>Credits and sources</h1><div class="prose">
     <h2>Results and standings</h2><p>From the <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1 API</a>, the successor to Ergast.</p>
     <h2>Track outlines</h2><p>From <a href="https://github.com/julesr0y/f1-circuits-svg">f1-circuits-svg</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The outlines are restyled here. Sector lines, corner numbers, mode zones and speed traps were measured from the circuit maps on <a href="https://www.formula1.com/">formula1.com</a> and drawn again for this site, so positions are approximate.</p>
+    <h2>News</h2><p>Headlines and links come from the public feeds of <a href="https://www.fia.com/news">fia.com</a> and <a href="https://www.formula1.com/en/latest">formula1.com</a>.</p>
     <h2>Driver photos</h2><p>Freely licensed files from Wikipedia and Wikimedia Commons.</p><ul data-credits><li>Photo credits appear here once photos have loaded.</li></ul>
     <h2>Written guides</h2><p>Original text for this project. Team facts were last checked in ${S.esc(GG.guidesChecked)}.</p>
     <h2>Car and helmet drawings</h2><p>Original illustrations. One generic car shape is recoloured for each team, so it does not show real bodywork. Helmets combine team and national colours with a pattern made for this site; they are not the designs drivers really wear.</p>
