@@ -45,7 +45,7 @@
   };
 
   GG.pages.credits = () => ({ title: 'Credits', html: `<h1>Credits and sources</h1><div class="prose">
-    <h2>Results and standings</h2><p>From the <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1 API</a>, the successor to Ergast.</p>
+    <h2>Results and standings</h2><p>From the <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1 API</a>, the successor to Ergast, used under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
     <h2>Track outlines</h2><p>From <a href="https://github.com/julesr0y/f1-circuits-svg">f1-circuits-svg</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The outlines are restyled here. Sector lines, corner numbers, mode zones and speed traps were measured from the circuit maps on <a href="https://www.formula1.com/">formula1.com</a> and drawn again for this site, so positions are approximate.</p>
     <h2>News</h2><p>Headlines and links come from the public feeds of <a href="https://www.fia.com/news">fia.com</a> and <a href="https://www.formula1.com/en/latest">formula1.com</a>.</p>
     <h2>Driver photos</h2><p>Freely licensed files from Wikipedia and Wikimedia Commons.</p><ul data-credits><li>Photo credits appear here once photos have loaded.</li></ul>

@@ -8,14 +8,17 @@
     const [path, query] = location.hash.replace(/^#\/?/, '').split('?'), parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
     const page = Object.prototype.hasOwnProperty.call(GG.pages, parts[0] || 'home') ? GG.pages[parts[0] || 'home'] : null;
     if (stop) stop(); stop = null; GG.g.reset();
+    let found = true;
     let out = null;
     try { out = page && page(parts.slice(1), new URLSearchParams(query || '')); } catch (e) { console.error(e); out = { title: 'Something went wrong', html: '<h1>This page could not be shown</h1><p>Reload to try again, or <a href="#/">go to the home page</a>.</p>' }; }
+    if (!out || /^(Something went wrong)$/.test(out.title)) found = false;
     out = out || { title: 'Page not found', html: '<h1>Page not found</h1><p>That link does not match anything here. <a href="#/">Go to the home page</a> or use the search.</p>' };
     main.innerHTML = out.html; document.title = out.title ? out.title + ' | Grid Guide' : 'Grid Guide: teams, drivers, tracks and history';
     const tab = parts[0] === 'compare' ? 'drivers' : parts[0] || ''; // Compare lives under Drivers
     nav.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === '#/' + tab; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     stop = (out.after && out.after(main)) || null; if (typeof stop !== 'function') stop = null;
     GG.api.showPhotos(main);
+    if (found) GG.placeAds(main, parts[0]);
     document.getElementById('stamp').textContent = `Results updated ${S.date((GG.liveAt || GG.savedAt).slice(0, 10))}.`;
     if (!keepPlace && !first) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
     first = false;
