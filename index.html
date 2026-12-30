@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Guide</title>
+<meta name="description" content="An unofficial Formula 1 fan hub: teams, drivers, results, history and every Grand Prix track since 1950.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd400'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%230d0f12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>Grid Guide</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#/teams">Teams</a><a href="#/drivers">Drivers</a><a href="#/tracks">Tracks</a>
+      <a href="#/season">Season</a><a href="#/compare">Compare</a><a href="#/history">History</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search drivers, teams, tracks" aria-label="Search drivers, teams and tracks" autocomplete="off" aria-controls="hits">
+      <ul id="hits" hidden></ul>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"><p class="note">Loading…</p><noscript><p>Grid Guide needs JavaScript turned on.</p></noscript></main>
+<footer class="wrap foot">
+  <p>Grid Guide is an unofficial fan project. It is not affiliated with Formula 1, the FIA or any team.</p>
+  <p><a href="#/credits">Credits and sources</a> <span id="stamp"></span></p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script src="data/results.js"></script>
+<script src="data/standings.js"></script>
+<script src="data/season.js"></script>
+<script src="data/people.js"></script>
+<script src="data/circuits.js"></script>
+<script src="data/guides.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/graphics.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/teams.js"></script>
+<script src="js/pages/drivers.js"></script>
+<script src="js/pages/tracks.js"></script>
+<script src="js/pages/season.js"></script>
+<script src="js/pages/compare.js"></script>
+<script src="js/pages/history.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
