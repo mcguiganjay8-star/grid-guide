@@ -4,7 +4,7 @@
 
   function list() {
     const cur = S.current();
-    return { title: 'Drivers', html: `<h1>Drivers</h1><p class="lead">Everyone who raced in ${cur.year}, in championship order.</p><div class="cards people">${cur.d.map(r => GG.driverCard(r[1])).join('')}</div>` };
+    return { title: 'Drivers', html: `<div class="head"><h1>Drivers</h1><a class="btn" href="#/compare">Compare drivers</a></div><p class="lead">Everyone who raced in ${cur.year}, in championship order.</p><div class="cards people">${cur.d.map(r => GG.driverCard(r[1])).join('')}</div>` };
   }
 
   function one(id) {

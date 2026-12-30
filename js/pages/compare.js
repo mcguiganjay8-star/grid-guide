@@ -13,7 +13,7 @@
     lines.splice(2, 0, [`${GG.season.year} races finished ahead`, ha, hb]);
     const who = (id, col) => `<div class="who" style="--c:${col}">${G.portrait(id)}<h2><a href="#/drivers/${S.esc(id)}">${S.esc(S.name(id))}</a></h2><p class="muted">${S.esc(S.team(S.teamOf(id)))}</p></div>`;
     const pa = S.pointsByRound(a), pb = S.pointsByRound(b);
-    return { title: 'Compare drivers', html: `<h1>Compare drivers</h1>
+    return { title: 'Compare drivers', html: `<p class="crumb"><a href="#/drivers">Drivers</a></p><h1>Compare drivers</h1>
       <form class="filters pickers" onsubmit="return false"><label>First driver ${pick('a', a)}</label><button class="btn ghost" type="button" data-swap>Swap</button><label>Second driver ${pick('b', b)}</label></form>
       <div class="versus">${who(a, A)}${who(b, B)}</div>
       <table class="duel"><caption class="vh">${S.esc(S.name(a))} and ${S.esc(S.name(b))} side by side</caption><tbody>${lines.map(([l, x, z, u]) => { const m = Math.max(x, z) || 1, f = v => v.toLocaleString('en-GB') + (u || ''); return `<tr><td class="${x > z ? 'up' : ''}"><b>${f(x)}</b><span><i style="width:${x / m * 100}%;background:${A}"></i></span></td><th scope="row">${l}</th><td class="${z > x ? 'up' : ''}"><span><i style="width:${z / m * 100}%;background:${B}"></i></span><b>${f(z)}</b></td></tr>`; }).join('')}</tbody></table>
