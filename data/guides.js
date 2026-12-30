@@ -18,7 +18,7 @@ GG.teamGuides = {
     history: 'Alberto Ascari gave Ferrari its first drivers\' titles in 1952 and 1953. Niki Lauda led a revival in the 1970s, and Michael Schumacher won five in a row from 2000 to 2004. Kimi Räikkönen is the team\'s most recent champion, in 2007, and its last constructors\' title came a year later. Lewis Hamilton joined Charles Leclerc in 2025.'
   },
   red_bull: {
-    short: 'Red Bull', full: 'Oracle Red Bull Racing', colour: '#4a7de8', body: '#17264f', trim: '#f6c21c',
+    short: 'Red Bull', full: 'Oracle Red Bull Racing', colour: '#4a7de8', body: '#17264f', trim: '#e8192c',
     base: 'Milton Keynes, England', boss: 'Laurent Mekies', bossRole: 'Team Principal & CEO', chassis: 'RB22', engine: 'Red Bull Ford', since: '2005',
     intro: 'The energy drinks company that took on the car makers and won. Red Bull has had two long spells at the top: with Sebastian Vettel from 2010 to 2013, and with Max Verstappen from 2021.',
     history: 'Red Bull bought the Jaguar team, which had started out as Stewart Grand Prix, and first raced under its own name in 2005. Designer Adrian Newey shaped its greatest cars before leaving for Aston Martin. In 2023 it won all but one race of the season. For 2026 it began building its own power units, working with Ford.'
